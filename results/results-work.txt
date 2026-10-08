@@ -1,0 +1,12 @@
+операция                                              p50      p95      max  в БД p50  запр.
+GET /api/loans?page=1&size=20                       24.32    95.10   131.19     19.46     63
+GET /api/loans?status=overdue&page=1&size=20        15.97    32.43    42.92     13.58     63
+GET /api/loans/100                                   4.22     5.00     7.12      2.87      6
+GET /api/readers/10                                 12.75    13.14    13.24     10.50     66
+GET /api/books?page=1&size=20                      157.15   207.39   329.79    151.16     83
+GET /api/books?q=маяк&page=1&size=20               139.99   147.46   153.93    135.62     72
+GET /api/summary                                    69.33    82.04   112.34     48.83      4
+POST /api/loans                                      6.93     9.36    10.28      5.38     10
+POST /api/loans/{id}/return                          2.32     3.59     4.02      1.04      7
+POST /api/login                                      2.08     3.03     3.58      0.27      1
+повторов 30, прогрев 5, учётная запись librarian, записано выдач 35

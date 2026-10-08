@@ -1,0 +1,9 @@
+     t     | count 
+-----------+-------
+ readers   |    50
+ books     |   100
+ copies    |   200
+ loans     |   300
+ app_users |     2
+(5 rows)
+

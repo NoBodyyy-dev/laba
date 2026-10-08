@@ -1,0 +1,9 @@
+ calls | total_ms | mean_ms |                                 query                                  
+-------+----------+---------+------------------------------------------------------------------------
+  1800 |   2929.9 |   1.628 | SELECT 1 AS x FROM loans WHERE copy_id = $1 AND returned_at IS NULL LI
+   600 |    394.3 |   0.657 | SELECT * FROM copies WHERE book_id = $1 ORDER BY id
+    30 |     15.6 |   0.518 | SELECT * FROM books ORDER BY title, id LIMIT $1 OFFSET $2
+    30 |      6.7 |   0.224 | SELECT count(*) AS n FROM books
+    30 |      0.1 |   0.005 | SELECT * FROM app_users WHERE username = $1
+(5 rows)
+
