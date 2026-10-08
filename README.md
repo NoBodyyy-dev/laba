@@ -10,8 +10,8 @@
 
 ## Установка и запуск
 
-    git clone <адрес репозитория>
-    cd kr1-bogdanov
+    git clone https://github.com/NoBodyyy-dev/laba.git
+    cd laba
     cp .env.example .env              # заполнить переменные (см. ниже)
     python3.11 -m venv .venv
     .venv/bin/pip install -r requirements.txt
