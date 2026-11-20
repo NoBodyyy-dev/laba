@@ -1,0 +1,43 @@
+k6 run -q -e BASE=http://localhost:18081 -e SCENARIO=heavy -e RATE=32 -e DURATION=30s -e POOL=/Users/user/Desktop/оптимизация/kr1-bogdanov/load/pool.json ...
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:heavy}
+    ✗ 'p(95)<500' p(95)=6.9s
+
+    http_req_failed{scenario:heavy}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.027588/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: med=5.97s p(95)=6.9s max=7.18s avg=4.58s
+      { expected_response:true }...: med=5.97s p(95)=6.9s max=7.18s avg=4.58s
+      { scenario:heavy }...........: med=5.97s p(95)=6.9s max=7.18s avg=4.59s
+    http_req_failed................: 0.00%  0 out of 837
+      { scenario:heavy }...........: 0.00%  0 out of 836
+    http_reqs......................: 837    23.090889/s
+
+    EXECUTION
+    dropped_iterations.............: 125    3.44846/s
+    iteration_duration.............: med=5.97s p(95)=6.9s max=7.18s avg=4.59s
+    iterations.....................: 836    23.063301/s
+    vus............................: 19     min=11       max=188
+    vus_max........................: 189    min=64       max=189
+
+    NETWORK
+    data_received..................: 2.1 MB 58 kB/s
+    data_sent......................: 185 kB 5.1 kB/s
+
+
+
+time="2026-11-20T06:00:18+03:00" level=error msg="thresholds on metrics 'http_req_duration{scenario:heavy}' have been crossed"

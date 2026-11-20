@@ -1,0 +1,41 @@
+k6 run -q -e BASE=http://localhost:18081 -e SCENARIO=mixed -e RATE=8 -e DURATION=30s -e POOL=/Users/user/Desktop/оптимизация/kr1-bogdanov/load/pool.json ...
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:mixed}
+    ✓ 'p(95)<500' p(95)=211.99ms
+
+    http_req_failed{scenario:mixed}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.033026/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: med=13.8ms  p(95)=211.72ms max=327.92ms avg=54.28ms
+      { expected_response:true }...: med=13.8ms  p(95)=211.72ms max=327.92ms avg=54.28ms
+      { scenario:mixed }...........: med=13.79ms p(95)=211.99ms max=327.92ms avg=54.41ms
+    http_req_failed................: 0.00%  0 out of 242
+      { scenario:mixed }...........: 0.00%  0 out of 241
+    http_reqs......................: 242    7.992286/s
+
+    EXECUTION
+    iteration_duration.............: med=13.97ms p(95)=212.26ms max=328.16ms avg=54.76ms
+    iterations.....................: 241    7.95926/s
+    vus............................: 0      min=0        max=1 
+    vus_max........................: 16     min=16       max=16
+
+    NETWORK
+    data_received..................: 1.0 MB 34 kB/s
+    data_sent......................: 55 kB  1.8 kB/s
+
+
+

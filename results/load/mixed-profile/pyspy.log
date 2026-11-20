@@ -1,0 +1,15 @@
+py-spy> Sampling process 100 times a second for 15 seconds. Press Control-C to exit.
+
+py-spy> Wrote raw flamegraph data to '/tmp/profile.txt'. Samples: 1496 Errors: 213
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG
+
+---
+py-spy> Sampling process 100 times a second for 15 seconds. Press Control-C to exit.
+
+py-spy> Wrote flamegraph data to '/tmp/profile.svg'. Samples: 1340 Errors: 218
+
+---
+py-spy> Sampling process 100 times a second for 15 seconds. Press Control-C to exit.
+
+py-spy> Wrote raw flamegraph data to '/tmp/profile-idle.txt'. Samples: 42388 Errors: 205
+py-spy> You can use the flamegraph.pl script from https://github.com/brendangregg/flamegraph to generate a SVG
