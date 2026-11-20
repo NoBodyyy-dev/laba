@@ -114,3 +114,16 @@ def test_loans_page_shows_copy_inventory_number(auth_client):
     r = auth_client.get("/loans")
     assert r.status_code == 200
     assert "ИНВ-" in r.text
+
+
+def test_concurrent_issue_of_one_copy_gives_one_loan(auth_client):
+    """Регрессия ДЗ 2: три одновременные выдачи одного экземпляра — одна 201, остальные 409."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    copy_id, reader_id = free_copy_and_clean_reader()
+    body = {"reader_id": reader_id, "copy_id": copy_id}
+    with ThreadPoolExecutor(3) as ex:
+        codes = sorted(ex.map(lambda _: auth_client.post("/api/loans", json=body).status_code, range(3)))
+    assert codes == [201, 409, 409]
+    n = db.query_one("SELECT count(*) AS n FROM loans WHERE copy_id = %s AND returned_at IS NULL", (copy_id,))["n"]
+    assert n == 1

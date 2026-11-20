@@ -1,0 +1,90 @@
+$ k6 run load/race_issue.js
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: load/race_issue.js
+        output: -
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 40 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=29 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=47 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=459 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=470 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=505 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=856 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=933 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=1001 statuses=201,201,201" source=console
+time="2026-11-20T05:49:49+03:00" level=info msg="copy=1080 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1387 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1578 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1695 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1746 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1851 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=1861 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2008 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2021 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2155 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2293 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2298 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2319 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2347 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2409 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2549 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2637 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2674 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2819 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2844 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2878 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2890 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=2925 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3078 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3111 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3178 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3182 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3264 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3408 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3546 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3607 statuses=201,201,201" source=console
+time="2026-11-20T05:49:50+03:00" level=info msg="copy=3639 statuses=201,201,201" source=console
+  █ TOTAL RESULTS 
+    checks_total.......: 40      88.033206/s
+    checks_succeeded...: 0.00%   0 out of 40
+    checks_failed......: 100.00% 40 out of 40
+    ✗ ровно одна выдача
+      ↳  0% — ✓ 0 / ✗ 40
+    HTTP
+    http_req_duration..............: avg=10.09ms min=7.19ms med=8.69ms max=38.48ms p(90)=11.43ms p(95)=18.58ms
+      { expected_response:true }...: avg=10.09ms min=7.19ms med=8.69ms max=38.48ms p(90)=11.43ms p(95)=18.58ms
+    http_req_failed................: 0.00% 0 out of 121
+    http_reqs......................: 121   266.300449/s
+    EXECUTION
+    iteration_duration.............: avg=10.65ms min=8.38ms med=9.11ms max=38.61ms p(90)=11.74ms p(95)=13.83ms
+    iterations.....................: 40    88.033206/s
+    NETWORK
+    data_received..................: 64 kB 141 kB/s
+    data_sent......................: 31 kB 68 kB/s
+$ docker compose exec app python -m scripts.check_integrity
+new_loans=120 copies_issued_twice=40
+  copy 29: 3 open loans
+  copy 47: 3 open loans
+  copy 459: 3 open loans
+  copy 470: 3 open loans
+  copy 505: 3 open loans
+  copy 856: 3 open loans
+  copy 933: 3 open loans
+  copy 1001: 3 open loans
+  copy 1080: 3 open loans
+  copy 1387: 3 open loans
+  copy 1578: 3 open loans
+  copy 1695: 3 open loans
+  copy 1746: 3 open loans
+  copy 1851: 3 open loans
+  copy 1861: 3 open loans
+  copy 2008: 3 open loans
+  copy 2021: 3 open loans
+  copy 2155: 3 open loans
+  copy 2293: 3 open loans
+  copy 2298: 3 open loans

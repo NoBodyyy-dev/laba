@@ -3,3 +3,6 @@
 __pycache__/
 .pytest_cache/
 results/raw/
+load/pool.json
+results/load/*/raw/
+results/load/probe-*/

@@ -1,7 +1,7 @@
 """Операции сервиса: собирают ответ из репозитория и применяют правила."""
 from datetime import date
 
-from . import repo, rules
+from . import db, repo, rules
 
 
 class NotFound(Exception):
@@ -83,20 +83,24 @@ def issue(reader_id: int, copy_id: int, user_id: int):
     d = today()
     if repo.get_reader(reader_id) is None:
         raise NotFound("reader")
-    if repo.get_copy(copy_id) is None:
-        raise NotFound("copy")
-    rules.check_can_issue(repo.copy_is_busy(copy_id), repo.reader_overdue_count(reader_id, d))
-    loan_id = repo.insert_loan(reader_id, copy_id, d, rules.due_date(d), user_id)
+    # проверка «экземпляр свободен» и запись выдачи — под блокировкой экземпляра,
+    # иначе два одновременных запроса оба видят его свободным (ДЗ 2, раздел 4.2)
+    with db.transaction():
+        if repo.lock_copy(copy_id) is None:
+            raise NotFound("copy")
+        rules.check_can_issue(repo.copy_is_busy(copy_id), repo.reader_overdue_count(reader_id, d))
+        loan_id = repo.insert_loan(reader_id, copy_id, d, rules.due_date(d), user_id)
     return loan_view(repo.get_loan(loan_id), d)
 
 
 def return_loan(loan_id: int):
     d = today()
-    loan = repo.get_loan(loan_id)
-    if loan is None:
-        raise NotFound("loan")
-    rules.check_can_return(loan["returned_at"])
-    repo.set_returned(loan_id, d)
+    with db.transaction():
+        loan = repo.lock_loan(loan_id)
+        if loan is None:
+            raise NotFound("loan")
+        rules.check_can_return(loan["returned_at"])
+        repo.set_returned(loan_id, d)
     return loan_view(repo.get_loan(loan_id), d)
 
 

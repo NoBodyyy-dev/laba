@@ -55,6 +55,39 @@
 
 Печатает по каждой операции p50, p95, максимум, время в базе и число запросов к базе; результат сохраняется в `results/<label>.json`. Каждый ответ сервиса несёт заголовки `X-Response-Time-Ms`, `X-DB-Time-Ms`, `X-DB-Queries`.
 
+## Нагрузочный тест (ДЗ 2)
+
+Тест на k6 — каталог [`load/`](load/):
+
+| Файл | Что делает |
+|------|------------|
+| `load/library.js` | два сценария: `mixed` — операции по весам профиля нагрузки, `heavy` — только список книг (самая тяжёлая операция по замерам ДЗ 1); открытая модель (`constant-arrival-rate`), частота `RATE` и длительность `DURATION` — параметры запуска; порог p95 < 500 мс и доля ошибок < 1 % записан в `thresholds`; отказы 409 по правилам варианта — ожидаемые ответы |
+| `load/run_steps.py` | ступенчатое испытание: перед ступенью наполняет базу заново и ждёт простоя процессора, во время ступени раз в секунду снимает `docker stats` и `pg_stat_activity`, при необходимости — профиль py-spy |
+| `load/race_issue.js` | проверка одновременного доступа: три выдачи одного экземпляра в одном пакете |
+
+Требуется k6 (проверено на 2.3.0). Сервис для испытания запускается в контейнере — так его можно профилировать py-spy без прав root:
+
+    docker compose up -d --build                      # db + app (порт APP_PORT)
+    docker compose exec app python -m scripts.seed work
+    docker compose exec -T app python -m scripts.load_pool > load/pool.json
+
+Одна ступень вручную:
+
+    k6 run -e SCENARIO=mixed -e RATE=16 -e DURATION=30s load/library.js
+    k6 run -e SCENARIO=heavy -e RATE=8 load/library.js
+
+Серия ступеней с рядом ресурсов (результаты — `results/load/<label>/`):
+
+    python3 load/run_steps.py --scenario mixed --rates 2,4,8,16,32,64 --label mixed
+    python3 load/run_steps.py --scenario heavy --rates 2,4,8,16,32 --label heavy --profile-at 32
+
+Проверка одновременной выдачи и целостности:
+
+    k6 run load/race_issue.js
+    docker compose exec app python -m scripts.check_integrity
+
+Опыт с настройкой: число процессов uvicorn и размер пула задаются переменными `WORKERS` (по умолчанию 1) и `POOL_MAX` (по умолчанию 10), например `WORKERS=4 docker compose up -d app`.
+
 ## Программный интерфейс
 
 Все операции, кроме входа, требуют сессионной куки `session` (выдаётся `POST /api/login`); без неё — 401.

@@ -22,5 +22,22 @@ services:
       timeout: 3s
       retries: 30
 
+  # Сервис в контейнере — для нагрузочного испытания и профиля py-spy (ДЗ 2).
+  app:
+    build: .
+    environment:
+      PREFIX: ${PREFIX:-library}
+      DATABASE_URL: postgresql://library:${DB_PASSWORD:-changeme}@db:5432/${PREFIX:-library}
+      SECRET_KEY: ${SECRET_KEY:-changeme}
+      WORKERS: ${WORKERS:-1}
+      POOL_MAX: ${POOL_MAX:-10}
+    ports:
+      - "${APP_PORT:-8080}:8000"
+    cap_add:
+      - SYS_PTRACE
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db-data:

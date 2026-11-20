@@ -20,6 +20,16 @@ def get_copy(copy_id: int):
     return query_one("SELECT * FROM copies WHERE id = %s", (copy_id,))
 
 
+def lock_copy(copy_id: int):
+    """Блокирует строку экземпляра до конца транзакции: вторая выдача того же
+    экземпляра ждёт, пока первая не запишется, и видит его уже занятым."""
+    return query_one("SELECT id FROM copies WHERE id = %s FOR UPDATE", (copy_id,))
+
+
+def lock_loan(loan_id: int):
+    return query_one("SELECT * FROM loans WHERE id = %s FOR UPDATE", (loan_id,))
+
+
 def get_loan(loan_id: int):
     return query_one("SELECT * FROM loans WHERE id = %s", (loan_id,))
 
