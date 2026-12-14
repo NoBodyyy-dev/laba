@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}{{ b.title }}{% endblock %}
+{% block content %}
+<h2>{{ b.title }} <small>— {{ b.author }}, {{ b.year }}</small></h2>
+<div style="display:flex; gap:22px; align-items:flex-start">
+  <div class="card" style="width:220px; text-align:center">
+    {% if b.cover %}
+    <img src="{{ b.cover.url }}" alt="обложка" style="width:200px; border:1px solid #d8dde6">
+    <div style="font-size:12px; color:#667085; margin-top:6px">{{ b.cover.filename }} · {{ "{:,}".format(b.cover.size).replace(",", " ") }} байт</div>
+    {% else %}<div style="height:300px; line-height:300px; color:#98a2b3">обложки нет</div>{% endif %}
+  </div>
+  <div style="flex:1">
+    <div class="card">
+      <p><b>Книга №</b> {{ b.id }} · <b>ISBN</b> {{ b.isbn }}</p>
+      <p><b>Экземпляры:</b> {% for c in b.copies %}{{ c.inv_no }} (полка {{ c.shelf }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+    </div>
+    <h3>Файлы книги</h3>
+    <table><tr><th>№</th><th>Вид</th><th>Имя</th><th>Размер, байт</th><th>SHA-256</th></tr>
+    {% for f in b.files %}
+    <tr><td>{{ f.id }}</td><td>{{ {'cover':'обложка','scan':'скан'}[f.kind] }}</td><td><a href="{{ f.url }}">{{ f.filename }}</a></td>
+    <td>{{ "{:,}".format(f.size).replace(",", " ") }}</td><td style="font-family:monospace; font-size:12px">{{ f.sha256[:16] }}…</td></tr>
+    {% else %}<tr><td colspan="5">файлов нет</td></tr>{% endfor %}</table>
+    <form class="card" method="post" action="/books/{{ b.id }}/files" enctype="multipart/form-data" style="margin-top:14px">
+      <b>Добавить файл:</b>
+      <select name="kind"><option value="scan">скан</option><option value="cover">обложка</option></select>
+      <input type="file" name="file"> <button>Загрузить</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

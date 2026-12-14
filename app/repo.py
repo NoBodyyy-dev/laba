@@ -161,3 +161,25 @@ def top_books(limit: int = 10):
 def count_copies() -> int:
     return query_one("SELECT count(*) AS n FROM copies")["n"]
 
+
+# ---------- файлы книг (ДЗ 3, раздел 3.1) ----------
+
+FILE_META = "id, book_id, kind, filename, content_type, size_bytes, sha256, uploaded_at"
+
+
+def files_of_book(book_id: int):
+    return query(f"SELECT {FILE_META} FROM book_files WHERE book_id = %s ORDER BY kind, id", (book_id,))
+
+
+def get_file(book_id: int, file_id: int):
+    """Метаданные и байты файла одним запросом."""
+    return query_one(f"SELECT {FILE_META}, data FROM book_files WHERE id = %s AND book_id = %s",
+                     (file_id, book_id))
+
+
+def insert_file(book_id, kind, filename, content_type, data: bytes, sha256: str):
+    return execute(
+        "INSERT INTO book_files (book_id, kind, filename, content_type, size_bytes, sha256, data)"
+        f" VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {FILE_META}",
+        (book_id, kind, filename, content_type, len(data), sha256, data),
+    )

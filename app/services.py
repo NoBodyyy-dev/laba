@@ -1,7 +1,9 @@
 """Операции сервиса: собирают ответ из репозитория и применяют правила."""
+import hashlib
 from datetime import date
 
 from . import db, repo, rules
+from .rules import RuleViolation
 
 
 class NotFound(Exception):
@@ -129,3 +131,41 @@ def summary():
         "top_books": [dict(b) for b in repo.top_books(10)],
     }
 
+
+# ---------- файлы книг (ДЗ 3, раздел 3.1) ----------
+
+MAX_FILE = 20 * 1024 * 1024
+
+
+def _file_view(f):
+    return {"id": f["id"], "kind": f["kind"], "filename": f["filename"], "content_type": f["content_type"],
+            "size": f["size_bytes"], "sha256": f["sha256"], "url": f"/api/books/{f['book_id']}/files/{f['id']}"}
+
+
+def book_card(book_id: int):
+    book = repo.get_book(book_id)
+    if book is None:
+        raise NotFound("book")
+    files = [_file_view(f) for f in repo.files_of_book(book_id)]
+    copies = repo.copies_of_book(book_id)
+    return {**_book_short(book), "year": book["year"], "isbn": book["isbn"],
+            "copies": [{"id": c["id"], "inv_no": c["inv_no"], "shelf": c["shelf"]} for c in copies],
+            "cover": next((f for f in files if f["kind"] == "cover"), None),
+            "files": files}
+
+
+def file_content(book_id: int, file_id: int):
+    """Метаданные и тело файла. Тело — bytes целиком (файл лежит в строке таблицы)."""
+    f = repo.get_file(book_id, file_id)
+    if f is None:
+        raise NotFound("file")
+    return f, bytes(f["data"])
+
+
+def add_file(book_id: int, kind: str, filename: str, content_type: str, data: bytes):
+    if repo.get_book(book_id) is None:
+        raise NotFound("book")
+    if not data or len(data) > MAX_FILE:
+        raise RuleViolation("bad_file_size", "Файл пустой или больше 20 МБ")
+    f = repo.insert_file(book_id, kind, filename, content_type, data, hashlib.sha256(data).hexdigest())
+    return _file_view(f)

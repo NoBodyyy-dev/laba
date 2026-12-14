@@ -3,8 +3,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Form, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
@@ -115,6 +115,33 @@ def api_books(
     user=Depends(auth.current_user),
 ):
     return services.books(q, page, size)
+
+
+@app.get("/api/books/{book_id}")
+def api_book(book_id: int, user=Depends(auth.current_user)):
+    return services.book_card(book_id)
+
+
+def file_response(meta, body):
+    return Response(body, media_type=meta["content_type"], headers={
+        "Content-Disposition": f'inline; filename="{meta["filename"]}"',
+        "ETag": f'"{meta["sha256"]}"',
+        "Cache-Control": "private, no-cache",
+    })
+
+
+@app.get("/api/books/{book_id}/files/{file_id}")
+def api_book_file(book_id: int, file_id: int, user=Depends(auth.current_user)):
+    meta, body = services.file_content(book_id, file_id)
+    return file_response(meta, body)
+
+
+@app.post("/api/books/{book_id}/files", status_code=201)
+async def api_book_upload(book_id: int, kind: Literal["cover", "scan"] = Form(...),
+                          file: UploadFile = File(...), user=Depends(auth.current_user)):
+    data = await file.read()
+    return services.add_file(book_id, kind, file.filename or f"{kind}.bin",
+                             file.content_type or "application/octet-stream", data)
 
 
 @app.get("/api/summary")
@@ -240,6 +267,30 @@ def books_page(request: Request, q: str = "", page: int = 1):
     data = services.books(q or None, max(page, 1), 20)
     pages = max(1, (data["total"] + 19) // 20)
     return templates.TemplateResponse(request, "books.html", {"user": user, "data": data, "q": q, "pages": pages})
+
+
+@app.get("/books/{book_id}", response_class=HTMLResponse, include_in_schema=False)
+def book_page(request: Request, book_id: int):
+    user = page_user(request)
+    if user is None:
+        return need_login()
+    try:
+        book = services.book_card(book_id)
+    except services.NotFound:
+        raise HTTPException(404)
+    return templates.TemplateResponse(request, "book.html", {"user": user, "b": book})
+
+
+@app.post("/books/{book_id}/files", include_in_schema=False)
+async def book_upload_form(request: Request, book_id: int, kind: str = Form(...), file: UploadFile = File(...)):
+    if page_user(request) is None:
+        return need_login()
+    if kind in ("cover", "scan"):
+        data = await file.read()
+        if data:
+            services.add_file(book_id, kind, file.filename or f"{kind}.bin",
+                              file.content_type or "application/octet-stream", data)
+    return RedirectResponse(f"/books/{book_id}", status_code=303)
 
 
 @app.get("/summary", response_class=HTMLResponse, include_in_schema=False)
