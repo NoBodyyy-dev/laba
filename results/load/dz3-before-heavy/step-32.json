@@ -1,0 +1,49 @@
+{
+ "requests": 867,
+ "med": 3969.9,
+ "p95": 6642.72,
+ "max": 7196.54,
+ "err_rate": 0.0,
+ "errors": 0,
+ "dropped": 94,
+ "actual_rate": 28.9,
+ "status": {
+  "200": 867
+ },
+ "ops": {
+  "?": {
+   "n": 0,
+   "med": 0.0,
+   "p95": 0.0,
+   "max": 0.0,
+   "fail": 0,
+   "status": {}
+  },
+  "books": {
+   "n": 867,
+   "med": 3969.9,
+   "p95": 6642.72,
+   "max": 7196.54,
+   "fail": 0,
+   "status": {
+    "200": 867
+   }
+  }
+ },
+ "rate": 32,
+ "passed": false,
+ "k6_exit": 99,
+ "t_start": 3.0,
+ "t_end": 40.01,
+ "integrity": "new_loans=0 copies_issued_twice=0",
+ "applog_errors": 0,
+ "res": {
+  "app_cpu_med": 51.4,
+  "app_cpu_max": 82.6,
+  "db_cpu_med": 663.5,
+  "db_cpu_max": 691.8,
+  "pg_active_med": 8,
+  "pg_active_max": 10,
+  "pg_conn_max": 10
+ }
+}

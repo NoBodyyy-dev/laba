@@ -1,0 +1,43 @@
+k6 run -q -e BASE=http://localhost:18081 -e SCENARIO=mixed -e RATE=128 -e DURATION=30s -e POOL=/Users/user/Desktop/оптимизация/kr1-bogdanov/load/pool.json ...
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:mixed}
+    ✗ 'p(95)<500' p(95)=12.81s
+
+    http_req_failed{scenario:mixed}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.023265/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: med=7.76s p(95)=12.81s max=13.36s avg=7.57s
+      { expected_response:true }...: med=7.76s p(95)=12.81s max=13.36s avg=7.57s
+      { scenario:mixed }...........: med=7.76s p(95)=12.81s max=13.36s avg=7.57s
+    http_req_failed................: 0.00%  0 out of 3081
+      { scenario:mixed }...........: 0.00%  0 out of 3080
+    http_reqs......................: 3081   71.677969/s
+
+    EXECUTION
+    dropped_iterations.............: 761    17.704295/s
+    iteration_duration.............: med=7.76s p(95)=12.81s max=13.36s avg=7.57s
+    iterations.....................: 3080   71.654704/s
+    vus............................: 4      min=4         max=1006
+    vus_max........................: 1010   min=256       max=1010
+
+    NETWORK
+    data_received..................: 13 MB  303 kB/s
+    data_sent......................: 703 kB 16 kB/s
+
+
+
+time="2026-12-14T22:03:11+03:00" level=error msg="thresholds on metrics 'http_req_duration{scenario:mixed}' have been crossed"

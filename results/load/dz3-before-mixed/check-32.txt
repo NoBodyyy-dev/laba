@@ -1,0 +1,1 @@
+new_loans=80 copies_issued_twice=0
