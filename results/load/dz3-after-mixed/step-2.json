@@ -1,0 +1,120 @@
+{
+ "requests": 60,
+ "med": 18.12,
+ "p95": 42.14,
+ "max": 73.48,
+ "err_rate": 0.0,
+ "errors": 0,
+ "dropped": 0,
+ "actual_rate": 2.0,
+ "status": {
+  "201": 7,
+  "200": 53
+ },
+ "ops": {
+  "?": {
+   "n": 0,
+   "med": 0.0,
+   "p95": 0.0,
+   "max": 0.0,
+   "fail": 0,
+   "status": {}
+  },
+  "books": {
+   "n": 7,
+   "med": 16.48,
+   "p95": 59.21,
+   "max": 73.48,
+   "fail": 0,
+   "status": {
+    "200": 7
+   }
+  },
+  "books_search": {
+   "n": 6,
+   "med": 25.12,
+   "p95": 40.58,
+   "max": 42.12,
+   "fail": 0,
+   "status": {
+    "200": 6
+   }
+  },
+  "issue": {
+   "n": 7,
+   "med": 21.77,
+   "p95": 33.43,
+   "max": 34.65,
+   "fail": 0,
+   "status": {
+    "201": 7
+   }
+  },
+  "loan": {
+   "n": 9,
+   "med": 8.87,
+   "p95": 17.58,
+   "max": 19.6,
+   "fail": 0,
+   "status": {
+    "200": 9
+   }
+  },
+  "loans": {
+   "n": 11,
+   "med": 25.19,
+   "p95": 45.35,
+   "max": 57.15,
+   "fail": 0,
+   "status": {
+    "200": 11
+   }
+  },
+  "loans_overdue": {
+   "n": 5,
+   "med": 18.0,
+   "p95": 28.98,
+   "max": 29.5,
+   "fail": 0,
+   "status": {
+    "200": 5
+   }
+  },
+  "reader": {
+   "n": 9,
+   "med": 18.45,
+   "p95": 37.53,
+   "max": 42.6,
+   "fail": 0,
+   "status": {
+    "200": 9
+   }
+  },
+  "return": {
+   "n": 6,
+   "med": 7.53,
+   "p95": 11.83,
+   "max": 12.08,
+   "fail": 0,
+   "status": {
+    "200": 6
+   }
+  }
+ },
+ "rate": 2,
+ "passed": true,
+ "k6_exit": 0,
+ "t_start": 3.01,
+ "t_end": 33.61,
+ "integrity": "new_loans=7 copies_issued_twice=0",
+ "applog_errors": 0,
+ "res": {
+  "app_cpu_med": 1.9,
+  "app_cpu_max": 3.4,
+  "db_cpu_med": 4.8,
+  "db_cpu_max": 16.8,
+  "pg_active_med": 0,
+  "pg_active_max": 1,
+  "pg_conn_max": 2
+ }
+}

@@ -1,0 +1,456 @@
+{
+ "meta": {
+  "scenario": "heavy",
+  "duration": 30,
+  "base": "http://localhost:18081",
+  "commit": "b64df7b",
+  "workers": "1",
+  "pool_max": "10",
+  "k6": "k6 v2.3.0 (commit/devel, go1.27.1, darwin/arm64)",
+  "started": "2026-12-14 22:18:18",
+  "finished": "2026-12-14 22:25:25"
+ },
+ "steps": [
+  {
+   "requests": 61,
+   "med": 17.9,
+   "p95": 27.44,
+   "max": 30.21,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 2.03,
+   "status": {
+    "200": 61
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 61,
+     "med": 17.9,
+     "p95": 27.44,
+     "max": 30.21,
+     "fail": 0,
+     "status": {
+      "200": 61
+     }
+    }
+   },
+   "rate": 2,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.01,
+   "t_end": 33.4,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 1.1,
+    "app_cpu_max": 2.1,
+    "db_cpu_med": 4.8,
+    "db_cpu_max": 6.4,
+    "pg_active_med": 0,
+    "pg_active_max": 1,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 120,
+   "med": 19.63,
+   "p95": 33.23,
+   "max": 41.95,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 4.0,
+   "status": {
+    "200": 120
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 120,
+     "med": 19.63,
+     "p95": 33.23,
+     "max": 41.95,
+     "fail": 0,
+     "status": {
+      "200": 120
+     }
+    }
+   },
+   "rate": 4,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.01,
+   "t_end": 33.46,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 2.2,
+    "app_cpu_max": 4.2,
+    "db_cpu_med": 8.0,
+    "db_cpu_max": 12.7,
+    "pg_active_med": 0,
+    "pg_active_max": 1,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 240,
+   "med": 18.63,
+   "p95": 30.16,
+   "max": 45.31,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 8.0,
+   "status": {
+    "200": 240
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 240,
+     "med": 18.63,
+     "p95": 30.16,
+     "max": 45.31,
+     "fail": 0,
+     "status": {
+      "200": 240
+     }
+    }
+   },
+   "rate": 8,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.0,
+   "t_end": 33.42,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 3.8,
+    "app_cpu_max": 5.0,
+    "db_cpu_med": 13.1,
+    "db_cpu_max": 25.2,
+    "pg_active_med": 0,
+    "pg_active_max": 1,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 481,
+   "med": 13.38,
+   "p95": 18.85,
+   "max": 157.82,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 16.03,
+   "status": {
+    "200": 481
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 481,
+     "med": 13.38,
+     "p95": 18.85,
+     "max": 157.82,
+     "fail": 0,
+     "status": {
+      "200": 481
+     }
+    }
+   },
+   "rate": 16,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.01,
+   "t_end": 33.55,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 3.9,
+    "app_cpu_max": 18.1,
+    "db_cpu_med": 18.7,
+    "db_cpu_max": 35.4,
+    "pg_active_med": 0,
+    "pg_active_max": 1,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 961,
+   "med": 10.74,
+   "p95": 15.77,
+   "max": 93.59,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 32.03,
+   "status": {
+    "200": 961
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 961,
+     "med": 10.74,
+     "p95": 15.77,
+     "max": 93.59,
+     "fail": 0,
+     "status": {
+      "200": 961
+     }
+    }
+   },
+   "rate": 32,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.0,
+   "t_end": 33.64,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 6.5,
+    "app_cpu_max": 15.6,
+    "db_cpu_med": 28.1,
+    "db_cpu_max": 43.9,
+    "pg_active_med": 0,
+    "pg_active_max": 1,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 1920,
+   "med": 8.14,
+   "p95": 12.0,
+   "max": 111.45,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 64.0,
+   "status": {
+    "200": 1920
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 1920,
+     "med": 8.14,
+     "p95": 12.0,
+     "max": 111.45,
+     "fail": 0,
+     "status": {
+      "200": 1920
+     }
+    }
+   },
+   "rate": 64,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.0,
+   "t_end": 33.45,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 8.1,
+    "app_cpu_max": 25.5,
+    "db_cpu_med": 42.5,
+    "db_cpu_max": 78.6,
+    "pg_active_med": 0,
+    "pg_active_max": 2,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 3841,
+   "med": 7.52,
+   "p95": 12.16,
+   "max": 188.94,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 128.03,
+   "status": {
+    "200": 3841
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 3841,
+     "med": 7.52,
+     "p95": 12.16,
+     "max": 188.94,
+     "fail": 0,
+     "status": {
+      "200": 3841
+     }
+    }
+   },
+   "rate": 128,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.0,
+   "t_end": 33.51,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 14.6,
+    "app_cpu_max": 37.5,
+    "db_cpu_med": 77.1,
+    "db_cpu_max": 132.6,
+    "pg_active_med": 1,
+    "pg_active_max": 4,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 7681,
+   "med": 8.05,
+   "p95": 36.86,
+   "max": 232.77,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 0,
+   "actual_rate": 256.03,
+   "status": {
+    "200": 7681
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 7681,
+     "med": 8.05,
+     "p95": 36.86,
+     "max": 232.77,
+     "fail": 0,
+     "status": {
+      "200": 7681
+     }
+    }
+   },
+   "rate": 256,
+   "passed": true,
+   "k6_exit": 0,
+   "t_start": 3.0,
+   "t_end": 33.88,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 32.8,
+    "app_cpu_max": 77.2,
+    "db_cpu_med": 165.3,
+    "db_cpu_max": 273.2,
+    "pg_active_med": 2,
+    "pg_active_max": 6,
+    "pg_conn_max": 10
+   }
+  },
+  {
+   "requests": 12853,
+   "med": 4306.07,
+   "p95": 8557.48,
+   "max": 8674.6,
+   "err_rate": 0.0,
+   "errors": 0,
+   "dropped": 2508,
+   "actual_rate": 428.43,
+   "status": {
+    "200": 12853
+   },
+   "ops": {
+    "?": {
+     "n": 0,
+     "med": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "fail": 0,
+     "status": {}
+    },
+    "books": {
+     "n": 12853,
+     "med": 4306.07,
+     "p95": 8557.48,
+     "max": 8674.6,
+     "fail": 0,
+     "status": {
+      "200": 12853
+     }
+    }
+   },
+   "rate": 512,
+   "passed": false,
+   "k6_exit": 99,
+   "t_start": 3.0,
+   "t_end": 41.97,
+   "integrity": "new_loans=0 copies_issued_twice=0",
+   "applog_errors": 0,
+   "res": {
+    "app_cpu_med": 113.4,
+    "app_cpu_max": 133.4,
+    "db_cpu_med": 328.6,
+    "db_cpu_max": 504.9,
+    "pg_active_med": 3,
+    "pg_active_max": 8,
+    "pg_conn_max": 10
+   }
+  }
+ ]
+}
