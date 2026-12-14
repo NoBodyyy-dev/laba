@@ -105,3 +105,29 @@
 | GET /api/summary              | —                                                 | 200, {"loans_total", "copies_total", "on_hands", "overdue", "overdue_share", "fines_total", "top_books"} | 401 |
 
 Выдача: `{"id", "reader": {id, full_name, card_no}, "copy": {id, inv_no}, "book": {id, title, author}, "issued_at", "due_at", "returned_at", "status", "overdue_days", "fine"}`. Срок выдачи 14 дней, штраф 10 ₽ за день просрочки.
+
+## ДЗ 3: список книг одним запросом, файлы книг в объектном хранилище
+
+Изменения схемы лежат в `db/migrations/` и накатываются командой `docker compose exec app python -m scripts.migrate` (повторный запуск безопасен):
+
+| Файл | Что делает |
+|------|------------|
+| `001_books_page.sql` | частичный индекс `loans_open_by_copy` по открытым выдачам и индекс `copies_book_id` |
+| `002_book_files.sql` | таблица `book_files` для обложек и сканов (сначала байты в `data bytea`) |
+| `003_object_key.sql` | столбец `object_key`, после переноса `data` пустой |
+
+Список и поиск книг (`GET /api/books`) теперь делают три обращения к базе вместо 83: страница книг, число экземпляров и свободных считаются одним запросом (`repo.books_page`).
+
+Файлы книг хранятся в Silo (S3-совместимое хранилище, сервис `storage` в Compose; S3 API на `S3_PORT`, веб-консоль на `S3_CONSOLE_PORT`). Ключ объекта: `<PREFIX>/books/<номер книги>/<cover|scan>-<sha256[:16]>.<расширение>`, он записан в строке `book_files`. Сервис проверяет вход и пересылает объект клиенту кусками по 64 КБ; бакет закрыт, без ключей доступа отвечает 403.
+
+    docker compose exec app python -m scripts.load_files     # тестовый набор: 303 обложки PNG и 80 сканов PDF в базу
+    docker compose exec app python -m scripts.move_files     # перенос байтов в бакет, ключ — в строку
+    docker compose exec app python -m scripts.files_report   # объём в базе и в бакете
+
+| Метод и путь | Ответ |
+|--------------|-------|
+| GET /api/books/{id} | карточка книги: экземпляры, обложка, список файлов |
+| GET /api/books/{id}/files/{file_id} | содержимое файла (Content-Type, ETag = SHA-256) |
+| POST /api/books/{id}/files | multipart: `kind` (cover, scan) и `file`; 201 и метаданные |
+
+Страница книги в интерфейсе: `/books/{id}` (ссылка из списка книг). Результаты замеров ДЗ 3 — `results/dz3/` и `results/load/dz3-*`.

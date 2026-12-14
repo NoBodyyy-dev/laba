@@ -4,17 +4,18 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from . import auth, config, db, services
+from . import auth, config, db, services, storage
 from .rules import RuleViolation
 
 
 @asynccontextmanager
 async def lifespan(app):
     db.pool.open(wait=True)
+    storage.ensure_bucket()
     yield
     db.pool.close()
 
@@ -123,11 +124,16 @@ def api_book(book_id: int, user=Depends(auth.current_user)):
 
 
 def file_response(meta, body):
-    return Response(body, media_type=meta["content_type"], headers={
+    headers = {
         "Content-Disposition": f'inline; filename="{meta["filename"]}"',
         "ETag": f'"{meta["sha256"]}"',
         "Cache-Control": "private, no-cache",
-    })
+    }
+    if isinstance(body, bytes):
+        return Response(body, media_type=meta["content_type"], headers=headers)
+    # объект из хранилища: сервис пересылает его кусками, доступ проверен выше
+    headers["Content-Length"] = str(meta["size_bytes"])
+    return StreamingResponse(body, media_type=meta["content_type"], headers=headers)
 
 
 @app.get("/api/books/{book_id}/files/{file_id}")

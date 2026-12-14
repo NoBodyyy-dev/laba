@@ -1,0 +1,4 @@
+book_files: строк 383, с байтами в базе 0, с ключом объекта 383
+двоичных данных в базе (sum(octet_length(data))): 0 байт
+таблица book_files на диске (pg_total_relation_size): 178323456 байт
+хранилище: бакет dmitry-bogdanov-books, объектов 383, 171572214 байт

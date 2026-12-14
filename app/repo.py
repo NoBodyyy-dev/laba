@@ -164,7 +164,7 @@ def count_copies() -> int:
 
 # ---------- файлы книг (ДЗ 3, раздел 3.1) ----------
 
-FILE_META = "id, book_id, kind, filename, content_type, size_bytes, sha256, uploaded_at"
+FILE_META = "id, book_id, kind, filename, content_type, size_bytes, sha256, object_key, uploaded_at"
 
 
 def files_of_book(book_id: int):
@@ -172,14 +172,15 @@ def files_of_book(book_id: int):
 
 
 def get_file(book_id: int, file_id: int):
-    """Метаданные и байты файла одним запросом."""
+    """Метаданные файла; байты — только у ещё не перенесённых (data IS NOT NULL)."""
     return query_one(f"SELECT {FILE_META}, data FROM book_files WHERE id = %s AND book_id = %s",
                      (file_id, book_id))
 
 
-def insert_file(book_id, kind, filename, content_type, data: bytes, sha256: str):
+def insert_file(book_id, kind, filename, content_type, size: int, sha256: str, object_key: str):
+    """Строка файла без байтов: сами байты уже лежат в хранилище по object_key."""
     return execute(
-        "INSERT INTO book_files (book_id, kind, filename, content_type, size_bytes, sha256, data)"
+        "INSERT INTO book_files (book_id, kind, filename, content_type, size_bytes, sha256, object_key)"
         f" VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {FILE_META}",
-        (book_id, kind, filename, content_type, len(data), sha256, data),
+        (book_id, kind, filename, content_type, size, sha256, object_key),
     )

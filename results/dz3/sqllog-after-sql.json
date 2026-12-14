@@ -1,0 +1,15 @@
+{
+ "path": "/api/books?page=1&size=20",
+ "queries": 3,
+ "ms": 22.331500193104148,
+ "lines": [
+  "2026-12-14 19:09:07.059 UTC [6834] LOG:  execute _pg3_0: SELECT * FROM app_users WHERE username = $1",
+  "2026-12-14 19:09:07.059 UTC [6834] DETAIL:  parameters: $1 = 'librarian'",
+  "2026-12-14 19:09:07.061 UTC [6835] LOG:  execute _pg3_2: SELECT count(*) AS n FROM books",
+  "2026-12-14 19:09:07.066 UTC [6834] LOG:  execute _pg3_2: SELECT b.id, b.title, b.author, b.year, count(c.id) AS copies, count(c.id) FILTER (WHERE NOT EXISTS (   SELECT 1 FROM loans l WHERE l.copy_id = c.id AND l.returned_at IS NULL)) AS free FROM (SELECT * FROM books ORDER BY title, id LIMIT $1 OFFSET $2) b LEFT JOIN copies c ON c.book_id = b.id GROUP BY b.id, b.title, b.author, b.year ORDER BY b.title, b.id",
+  "2026-12-14 19:09:07.066 UTC [6834] DETAIL:  parameters: $1 = '20', $2 = '0'"
+ ],
+ "logged": 3,
+ "printed": "GET /api/books?page=1&size=20 -> 200, X-DB-Queries: 3, 22.3 мс\nзапросов в журнале PostgreSQL (log_statement=all) за один вызов: 3\n",
+ "at": "2026-12-14 22:09:08"
+}

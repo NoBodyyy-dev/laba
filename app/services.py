@@ -2,7 +2,7 @@
 import hashlib
 from datetime import date
 
-from . import db, repo, rules
+from . import db, repo, rules, storage
 from .rules import RuleViolation
 
 
@@ -155,10 +155,13 @@ def book_card(book_id: int):
 
 
 def file_content(book_id: int, file_id: int):
-    """Метаданные и тело файла. Тело — bytes целиком (файл лежит в строке таблицы)."""
+    """Метаданные и тело файла. После переноса тело читается из хранилища по
+    ключу кусками; файл, который ещё не перенесён, отдаётся из строки таблицы."""
     f = repo.get_file(book_id, file_id)
     if f is None:
         raise NotFound("file")
+    if f["object_key"]:
+        return f, storage.stream(f["object_key"])
     return f, bytes(f["data"])
 
 
@@ -167,5 +170,8 @@ def add_file(book_id: int, kind: str, filename: str, content_type: str, data: by
         raise NotFound("book")
     if not data or len(data) > MAX_FILE:
         raise RuleViolation("bad_file_size", "Файл пустой или больше 20 МБ")
-    f = repo.insert_file(book_id, kind, filename, content_type, data, hashlib.sha256(data).hexdigest())
+    sha = hashlib.sha256(data).hexdigest()
+    key = storage.key_for(book_id, kind, sha, content_type)
+    storage.put(key, data, content_type, sha)          # сначала объект, потом строка со ссылкой на него
+    f = repo.insert_file(book_id, kind, filename, content_type, len(data), sha, key)
     return _file_view(f)

@@ -1,0 +1,40 @@
+{
+ "old": {
+  "url": "/api/books/125/files/304",
+  "size_db": 1464969,
+  "sha_db": "dcc681af6a6dff76cb46d7fbc0fd62e7cc9f625e11a472b548c700485e1b8548",
+  "size": 1464969,
+  "sha": "dcc681af6a6dff76cb46d7fbc0fd62e7cc9f625e11a472b548c700485e1b8548",
+  "code": 200,
+  "ok": true
+ },
+ "new": {
+  "file": "shot-loans.jpg",
+  "size": 156930,
+  "sha": "939ac09187fcb96493d5cc8954642d4a9a15c4f4d23305f75e9152b2d0a20f4c",
+  "meta": {
+   "id": 384,
+   "kind": "scan",
+   "filename": "shot-loans.jpg",
+   "content_type": "image/jpeg",
+   "size": 156930,
+   "sha256": "939ac09187fcb96493d5cc8954642d4a9a15c4f4d23305f75e9152b2d0a20f4c",
+   "url": "/api/books/125/files/384"
+  },
+  "size_back": 156930,
+  "sha_back": "939ac09187fcb96493d5cc8954642d4a9a15c4f4d23305f75e9152b2d0a20f4c",
+  "ok": true,
+  "upload_status": 201
+ },
+ "anon": {
+  "get": 401,
+  "post": 401
+ },
+ "bucket": {
+  "url": "http://localhost:19181/dmitry-bogdanov-books/dmitry_bogdanov/books/00125/scan-dcc681af6a6dff76.pdf",
+  "code": 403,
+  "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>dmitry_bogdanov/books/00125/scan-dcc681af6a6dff76.pdf</Key><BucketName>dmitry-bogdanov-books</BucketName><Resource>/dmitry-bogdanov-books/dmitry_bogdanov/books/00125/scan-dcc681af6a6dff76.pdf"
+ },
+ "printed": "перенесённый файл /api/books/125/files/304: 200, 1464969 байт (в строке 1464969), sha256 dcc681af6a6dff76… совпадает\nновый файл shot-loans.jpg: загружен (201), 156930 байт, sha256 939ac09187fcb964…\n  скачан /api/books/125/files/384: 200, 156930 байт, sha256 939ac09187fcb964… совпадает\nбез входа: GET /api/books/125/files/304 -> 401, POST /api/books/125/files -> 401\nобъект напрямую из бакета без подписи: 403\n",
+ "at": "2026-12-14 22:11:44"
+}

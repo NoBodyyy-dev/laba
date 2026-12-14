@@ -22,6 +22,24 @@ services:
       timeout: 3s
       retries: 30
 
+  # Объектное хранилище обложек и сканов (ДЗ 3, вариант 1): S3 API и веб-консоль.
+  storage:
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-library}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-library-secret}
+    ports:
+      - "${S3_PORT:-9000}:9000"
+      - "${S3_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - s3-data:/data
+    healthcheck:
+      test: ["CMD", "mcli", "ready", "local"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
   # Сервис в контейнере — для нагрузочного испытания и профиля py-spy (ДЗ 2).
   app:
     build: .
@@ -31,6 +49,10 @@ services:
       SECRET_KEY: ${SECRET_KEY:-changeme}
       WORKERS: ${WORKERS:-1}
       POOL_MAX: ${POOL_MAX:-10}
+      S3_URL: http://storage:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-library}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-library-secret}
+      S3_BUCKET: ${S3_BUCKET:-library-files}
     ports:
       - "${APP_PORT:-8080}:8000"
     cap_add:
@@ -38,6 +60,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      storage:
+        condition: service_healthy
 
 volumes:
   db-data:
+  s3-data:
