@@ -115,6 +115,32 @@ def count_books(q: str | None) -> int:
     return query_one("SELECT count(*) AS n FROM books")["n"]
 
 
+def books_page(q: str | None, limit: int, offset: int):
+    """Страница книг вместе с числом экземпляров и свободных — одним запросом.
+
+    Раньше страница собиралась так: список книг, затем по запросу на экземпляры
+    каждой книги и по запросу на занятость каждого экземпляра (83 запроса на
+    20 книг). Здесь страница книг выбирается во внутреннем запросе, а
+    экземпляры и открытые выдачи подтягиваются соединением. Книга без
+    экземпляров остаётся в ответе с нулями (LEFT JOIN).
+    """
+    where, params = "", []
+    if q:
+        where = " WHERE title ILIKE %s OR author ILIKE %s"
+        params = [f"%{q}%", f"%{q}%"]
+    return query(
+        "SELECT b.id, b.title, b.author, b.year,"
+        " count(c.id) AS copies,"
+        " count(c.id) FILTER (WHERE NOT EXISTS ("
+        "   SELECT 1 FROM loans l WHERE l.copy_id = c.id AND l.returned_at IS NULL)) AS free"
+        " FROM (SELECT * FROM books" + where + " ORDER BY title, id LIMIT %s OFFSET %s) b"
+        " LEFT JOIN copies c ON c.book_id = b.id"
+        " GROUP BY b.id, b.title, b.author, b.year"
+        " ORDER BY b.title, b.id",
+        params + [limit, offset],
+    )
+
+
 def copies_of_book(book_id: int):
     return query("SELECT * FROM copies WHERE book_id = %s ORDER BY id", (book_id,))
 
@@ -134,3 +160,4 @@ def top_books(limit: int = 10):
 
 def count_copies() -> int:
     return query_one("SELECT count(*) AS n FROM copies")["n"]
+

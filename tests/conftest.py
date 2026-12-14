@@ -12,12 +12,14 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from scripts.init_db import create_schema
+from scripts.migrate import migrate
 from scripts.seed import load
 
 
 @pytest.fixture(scope="session")
 def client():
     create_schema()
+    migrate()
     load("small")
     with TestClient(app) as c:
         yield c

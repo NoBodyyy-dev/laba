@@ -107,11 +107,9 @@ def return_loan(loan_id: int):
 def books(q, page: int, size: int):
     d = today()
     total = repo.count_books(q)
-    items = []
-    for b in repo.search_books(q, size, (page - 1) * size):
-        copies = repo.copies_of_book(b["id"])
-        free = sum(1 for c in copies if not repo.copy_is_busy(c["id"]))
-        items.append({**_book_short(b), "year": b["year"], "copies": len(copies), "free": free})
+    # ДЗ 3: экземпляры и свободные считает база в одном запросе (было 1 + 20 + 60)
+    items = [{**_book_short(b), "year": b["year"], "copies": b["copies"], "free": b["free"]}
+             for b in repo.books_page(q, size, (page - 1) * size)]
     return {"items": items, "total": total, "page": page, "size": size}
 
 
@@ -130,3 +128,4 @@ def summary():
         "fines_total": fines,
         "top_books": [dict(b) for b in repo.top_books(10)],
     }
+
